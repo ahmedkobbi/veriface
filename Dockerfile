@@ -21,7 +21,7 @@ ARG COMMIT_SHA=""
 ARG VERSION="1.0.0"
 
 # ---- Stage 1: Dependencies ----
-FROM oven/bun:1.3 AS deps
+FROM oven/bun:1.4 AS deps
 WORKDIR /app
 
 # Copy only lock files first (better layer caching)
@@ -44,13 +44,13 @@ RUN bun run db:generate
 RUN bun run build
 
 # ---- Stage 3: Production dependencies ----
-FROM oven/bun:1.3 AS prod-deps
+FROM oven/bun:1.4 AS prod-deps
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production
 
 # ---- Stage 4: Runner (minimal attack surface) ----
-FROM oven/bun:1.3-slim AS runner
+FROM oven/bun:1.4-slim AS runner
 
 # OCI labels (for container registries)
 LABEL org.opencontainers.image.title="VeriFace Edge"
